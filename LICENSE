@@ -1,0 +1,33 @@
+SCOPE / 适用范围
+The MIT License below applies to the source code only (src/, tools/, and the
+code embedded in index.html). It does NOT apply to the character artwork,
+layers, images, the Xingli character, names or logos, which are licensed
+separately under ART-LICENSE.md.
+下面的 MIT 许可只适用于代码，不适用于角色图、图层、星黎的形象、名字和标志，
+这些内容见 ART-LICENSE.md。
+
+MIT License
+
+Copyright (c) 2026 Stellae
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+This license covers the source code only. Character artwork (the images in
+layers/ and docs/, and the image data embedded in index.html) is covered by
+ART-LICENSE.md.
