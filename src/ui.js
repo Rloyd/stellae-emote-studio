@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 const {Rig,PARAMS,DEF,EXPR,MOTION,curve,clamp,sm}=window.XRig,IDS=Object.keys(window.XRig.DEF),$=s=>document.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e};
-const HTML0='<!DOCTYPE html>\n'+document.documentElement.outerHTML,DATA=window.XDATA,SRC=window.XIMG,dataJs=(d,i)=>'window.XDATA='+JSON.stringify(d).replace(/</g,'\\u003c')+';window.XIMG='+JSON.stringify(i)+';';
+const HTML0='<!DOCTYPE html>\n'+document.documentElement.outerHTML,DATA=window.XDATA,SRC=window.XIMG,TAG='script>',dataJs=(d,i)=>{const J=o=>JSON.stringify(o).replace(/</g,'\\u003c'),E=Object.entries(i),T=E.reduce((a,e)=>a+e[1].length,0);let o='window.XDATA='+J(d)+';',g={},n=0,c=0;const put=p=>{o+='</'+TAG+'\n<'+TAG+'XP('+J(g)+','+p+');';g={};c=0};for(const [k,v] of E){g[k]=v;n+=v.length;c+=v.length;if(c>1e5)put(Math.min(99,Math.floor(n/T*100)))}put(100);return o+'/*XEND*/'};window.XUI=1;
 const D=8,K=(...a)=>a;
 const CLIPS={
  '安静待机':[['ParamAngleX',[K(0,0),K(2,5),K(4,0),K(6,-5),K(8,0)]],['ParamAngleZ',[K(0,0),K(2,-4),K(4,0),K(6,4),K(8,0)]],['ParamEyeBallX',[K(0,0),K(1.4,.3),K(3.4,0),K(5.4,-.3),K(8,0)]],['ParamBodyAngleX',[K(0,0),K(2.6,2.5),K(5.2,-2.5),K(8,0)]],['ParamMouthForm',[K(0,0),K(3.5,.5),K(6,.15),K(8,0)]]],
@@ -11,7 +11,7 @@ const CLIPS={
 };
 const TOUCH={head:['摸了摸头','_head'],hair:['摸了摸头发','_head'],face:['摸了摸脸','_cheekL'],cheekL:['戳了戳脸颊','_cheekL'],cheekR:['戳了戳脸颊','_cheekR'],clip:['碰了碰发饰','_hairclip'],bow:['碰了碰领饰','_bow'],badge:['拨了拨工作牌','_badge'],pin:['碰了碰兔子徽章','_shoulderL'],shoulderL:['拍了拍肩膀','_shoulderL'],shoulderR:['拍了拍肩膀','_shoulderR']};
 const VIEWS={'标准':[1,0,0],'全身':[.815,0,0],'脸部':[1.95,0,-.294]};
-Promise.all(Object.entries(SRC).map(([k,u])=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok([k,i]);i.onerror=()=>no(new Error('贴图读取失败：'+k));i.src=u}))).then(a=>start(Object.fromEntries(a))).catch(e=>{document.body.innerHTML='<p style="padding:40px;font-size:16px">打不开模型：'+e.message+'</p>';window.XERR=e.message;console.error(e)});
+Promise.all(Object.entries(SRC).map(([k,u])=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok([k,i]);i.onerror=()=>no(new Error('贴图读取失败：'+k));i.src=u}))).then(a=>start(Object.fromEntries(a))).catch(e=>{window.XERR=e.message;window.XFAIL(e.message);console.error(e)});
 function start(images){
  /* 头部可以有好几套：h.layers 里是每个部件的位置，null 表示这个角色没有该部件 */
  const HL=DATA.layers.filter(l=>!l.outfit).map(l=>l.id),box=l=>({x:l.x,y:l.y,w:l.w,h:l.h}),HEADS=DATA.heads||(DATA.heads=[{id:'xl',name:'星黎',layers:Object.fromEntries(DATA.layers.filter(l=>!l.outfit).map(l=>[l.id,box(l)]))}]),HI={};HEADS.forEach(h=>{HI[h.id]={};[...HL,'lidL','lidR'].forEach(k=>HI[h.id][k]=images[h.id==='xl'?k:h.id+'/'+k]||images[k])});
@@ -159,11 +159,11 @@ function start(images){
   {const c=await restImage();fs.unshift(['参考/整图模板.png',new Uint8Array(await (await new Promise(q=>c.toBlob(q,'image/png'))).arrayBuffer())],['做新角色_提示词.txt',te.encode('\ufeff'+window.XWIZ.doc())])}fs.push(['说明.txt',te.encode('\ufeff星黎表情工坊 图层模板（画布 1254×1254，透明底）\r\n\r\n做新角色：看「做新角色_提示词.txt」，四张图就够。\r\n换部件：在原图层上直接改，文件名不变，拖回网页就会替换。\r\n换衣服：照着「参考」里的身体画，脖子和肩膀位置不变，文件名写衣服的名字，拖进网页会多出一套。\r\n背景用透明或纯绿色 #00FF00 都可以。脸、眼睛、嘴的位置不要移动，否则表情会错位。嘴由程序实时绘制，没有图层。\r\n\r\n文件对应：\r\n'+hd.map(l=>`${l.id}.png = ${l.name}`).join('\r\n'))]);return zip(fs)}
  $('#itpl').onclick=async()=>{const b=$('#itpl');b.disabled=true;try{const a=document.createElement('a');a.href=URL.createObjectURL(await template());a.download='星黎图层模板.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2e4)}finally{b.disabled=false}};
  /* 把当前角色和衣服连同工具存成一个新的单文件网页 */
- const savePage=()=>{const cur=DATA.head;useHead('xl');const L=JSON.parse(JSON.stringify(DATA));useHead(cur);L.head=cur;L.eyes=E0;delete L.eyes0;const a=HTML0.indexOf('window.XDATA='),b=HTML0.indexOf('</'+'script>',a);if(a<0)throw new Error('找不到数据段');return new Blob([HTML0.slice(0,a),dataJs({...L,outfit:rig.outfit},SRC),HTML0.slice(b)],{type:'text/html'})};
+ const savePage=()=>{const cur=DATA.head;useHead('xl');const L=JSON.parse(JSON.stringify(DATA));useHead(cur);L.head=cur;L.eyes=E0;delete L.eyes0;const a=HTML0.indexOf('window.XDATA='),b=HTML0.indexOf('</'+TAG,HTML0.indexOf('/*XEND*/',a));if(a<0)throw new Error('找不到数据段');return new Blob([HTML0.slice(0,a),dataJs({...L,outfit:rig.outfit},SRC),HTML0.slice(b)],{type:'text/html'})};
  $('#isave').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(savePage());a.download='我的表情工坊.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2e4)};
  /* 给二开用：在任意画布上放一个独立的角色。mount(画布, 头部id, 造型id)，之后自己按帧调用 r.step(秒); r.render() */
  const mount=(c,hd,of)=>{const cur=DATA.head,sw=hd&&hd!==cur;if(sw)useHead(hd);const r=new Rig(c,DATA,images);if(sw)useHead(cur);r.outfit=of||rig.outfit;return r};
- window.XL={mount,N,cnv,clean,restImage,applySets,ctx,zip,isave:()=>$('#isave').click(),importFiles,heads:HEADS,setHead,data:DATA,template,savePage,rig,frame,st,track,setOutfit,makeGif,outfits:OF,ready:true};window.XWIZ&&window.XWIZ.init(window.XL);
+ window.XL={mount,N,cnv,clean,restImage,applySets,ctx,zip,isave:()=>$('#isave').click(),importFiles,heads:HEADS,setHead,data:DATA,template,savePage,rig,frame,st,track,setOutfit,makeGif,outfits:OF,ready:true};window.XWIZ&&window.XWIZ.init(window.XL);window.XOK&&window.XOK();
  if(!/[#&]rec\b/.test(location.hash)){let last=performance.now();const loop=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;if(!window.XL.pause)frame(dt);requestAnimationFrame(loop)};requestAnimationFrame(loop)}else frame(1/60);
 }
 })();

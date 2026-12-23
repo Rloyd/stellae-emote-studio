@@ -44,6 +44,7 @@
 |---|---|
 | `src/engine.js` | 变形、物理、表情和动作 |
 | `src/ui.js`、`src/ui.css`、`src/template.html` | 界面 |
+| `src/load.js` | 打开网页时的加载进度 |
 | `src/wizard.js` | 「做我的角色」向导：提示词、自动抠图和对齐 |
 | `src/gif.js` | GIF 编码，没有第三方依赖 |
 | `layers/` | 透明图层和位置数据；`layers/a`、`layers/b` 是初代和酷黑的头部；`body_*` 是衣服，`hat_*`、`hatb_*` 是头饰的前后两层 |

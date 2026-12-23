@@ -145,3 +145,16 @@ dialog{border:0;padding:0;margin:auto;color:inherit;background:#fff;border-radiu
 #wm>.x{position:fixed;right:12px;top:9px;background:rgba(255,255,255,.2);color:#fff}#wb{padding:18px 16px 12px}#wf{padding:11px 16px calc(13px + env(safe-area-inset-bottom))}#wf .sp{display:none}#wf .btn{flex:1}.two,.done,.fd{grid-template-columns:minmax(0,1fr)}.ais,.four{grid-template-columns:1fr 1fr}.done .big{width:100%;height:auto;aspect-ratio:1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .lk{color:var(--rose);font-weight:600;padding:0}.lk:hover{text-decoration:underline}#lpop .note{margin-top:7px}#lpop .gh{font-size:18px}
+/* 加载进度 */
+#load{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--ink);background:linear-gradient(135deg,#eef9fb,#fdf5f9 42%,#fbe3ec);transition:opacity .35s}
+#load.gone{opacity:0;pointer-events:none}
+#load>:not(button){animation:loadin .3s .2s both}
+#load img{width:76px;height:76px;border-radius:20px;box-shadow:0 10px 30px rgba(196,46,96,.22)}
+#load b{margin-top:18px;font-size:18px}
+#load .lb{width:min(240px,64vw);height:8px;margin-top:16px;border-radius:8px;background:#f3dbe5;overflow:hidden}
+#load .lb i{display:block;width:0;height:100%;border-radius:8px;background:linear-gradient(90deg,#e2779a,var(--rose));transition:width .25s}
+#load span{margin-top:9px;font:600 13px var(--mono);color:var(--rose)}
+#load p{margin:8px 0 0;max-width:270px;line-height:1.6;text-wrap:balance;font-size:13px;color:var(--sub)}
+#load button{margin-top:16px}#load button[hidden]{display:none}
+#load.bad .lb,#load.bad span{display:none}
+@keyframes loadin{from{opacity:0;transform:translateY(6px)}}

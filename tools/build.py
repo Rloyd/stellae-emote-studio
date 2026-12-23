@@ -15,8 +15,15 @@ for h in data.get('heads', [])[1:]:
         if f.exists():
             imgs[h['id'] + '/' + part] = 'data:image/webp;base64,' + base64.b64encode(f.read_bytes()).decode()
 dump = lambda o: json.dumps(o, ensure_ascii=False).replace('<', '\\u003c')
+def chunks(imgs, dump):  # 图片切成约 100 KB 一段，每段推进一次加载进度（XP 在 src/load.js）
+    total, n, size, group, out = sum(map(len, imgs.values())), 0, 0, {}, ''
+    put = lambda p: '</script>\n<script>XP(' + dump(group) + ',' + str(p) + ');'
+    for k, v in imgs.items():
+        group[k] = v; n += len(v); size += len(v)
+        if size > 1e5: out += put(min(99, n * 100 // total)); group, size = {}, 0
+    return out + put(100) + '/*XEND*/'
 html = read('src/template.html').replace('%MARK%', 'data:image/svg+xml,' + urllib.parse.quote(read('src/logo-mark.svg'))).replace('<!--WORD-->', read('src/logo-word.svg'))
-for mark, text in {'/*CSS*/': read('src/ui.css'), '/*DATA*/': f'window.XDATA={dump(data)};window.XIMG={dump(imgs)};',
+for mark, text in {'/*CSS*/': read('src/ui.css'), '/*LOAD*/': read('src/load.js'), '/*DATA*/': f'window.XDATA={dump(data)};' + chunks(imgs, dump),
                    '/*ENGINE*/': read('src/engine.js'), '/*GIF*/': read('src/gif.js'), '/*WIZ*/': read('src/wizard.js'), '/*UI*/': read('src/ui.js')}.items():
     assert html.count(mark) == 1, mark
     html = html.replace(mark, text)
